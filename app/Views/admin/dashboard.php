@@ -6,30 +6,30 @@
   <div class="row g-3 mb-4">
     <div class="col-sm-6 col-xl-3">
       <div class="cs-stat-card">
-        <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;">Menunggu Validasi</div>
+        <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;">Pending Validation</div>
         <div class="cs-stat-num" style="color:#c8860a;"><?= $stats['menunggu'] ?></div>
-        <a href="<?= base_url() ?>admin/bookings?status=menunggu" style="font-size:.8rem;color:var(--tosca-dk);text-decoration:none;">Lihat semua →</a>
+        <a href="<?= base_url() ?>admin/bookings?status=menunggu" style="font-size:.8rem;color:var(--tosca-dk);text-decoration:none;">View all →</a>
       </div>
     </div>
     <div class="col-sm-6 col-xl-3">
       <div class="cs-stat-card">
-        <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;">Pembayaran Lunas</div>
+        <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;">Paid Bookings</div>
         <div class="cs-stat-num" style="color:var(--matcha-d);"><?= $stats['lunas'] ?></div>
-        <a href="<?= base_url() ?>admin/bookings?status=lunas" style="font-size:.8rem;color:var(--tosca-dk);text-decoration:none;">Lihat semua →</a>
+        <a href="<?= base_url() ?>admin/bookings?status=lunas" style="font-size:.8rem;color:var(--tosca-dk);text-decoration:none;">View all →</a>
       </div>
     </div>
     <div class="col-sm-6 col-xl-3">
       <div class="cs-stat-card">
-        <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;">Booking Hari Ini</div>
+        <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;">Today's Bookings</div>
         <div class="cs-stat-num" style="color:var(--tosca-dk);"><?= $stats['hari_ini'] ?></div>
         <span style="font-size:.8rem;color:var(--muted);"><?= date('d F Y') ?></span>
       </div>
     </div>
     <div class="col-sm-6 col-xl-3">
       <div class="cs-stat-card">
-        <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;">Total Pendapatan</div>
+        <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;">Total Revenue</div>
         <div class="cs-stat-num" style="color:var(--ink);font-size:1.4rem;">Rp&nbsp;<?= number_format($stats['pendapatan'],0,',','.') ?></div>
-        <span style="font-size:.8rem;color:var(--muted);">Dari booking lunas</span>
+        <span style="font-size:.8rem;color:var(--muted);">From paid bookings</span>
       </div>
     </div>
   </div>
@@ -39,21 +39,21 @@
     <div class="col-lg-7">
       <div class="cs-card">
         <div style="padding:1.2rem 1.4rem;border-bottom:1px solid rgba(0,0,0,.07);display:flex;justify-content:space-between;align-items:center;">
-          <h3 style="font-size:1rem;margin:0;">⏳ Menunggu Validasi</h3>
-          <a href="<?= base_url() ?>admin/bookings?status=menunggu" style="font-size:.8rem;color:var(--tosca-dk);text-decoration:none;">Lihat semua</a>
+          <h3 style="font-size:1rem;margin:0;"><i class="bi bi-hourglass-split me-2"></i>Pending Validation</h3>
+          <a href="<?= base_url() ?>admin/bookings?status=menunggu" style="font-size:.8rem;color:var(--tosca-dk);text-decoration:none;">View all</a>
         </div>
         <?php if (empty($pending)): ?>
         <div style="padding:2.5rem;text-align:center;color:var(--muted);">
           <i class="bi bi-check-circle" style="font-size:2.5rem;color:var(--matcha);"></i>
-          <p style="margin:.8rem 0 0;font-size:.9rem;">Tidak ada pembayaran yang perlu divalidasi 🎉</p>
+          <p style="margin:.8rem 0 0;font-size:.9rem;">No payments pending validation</p>
         </div>
         <?php else: ?>
         <table class="cs-table">
           <thead>
             <tr>
-              <th>Pemain</th>
-              <th>Lapangan</th>
-              <th>Tanggal</th>
+              <th>Player</th>
+              <th>Court</th>
+              <th>Date</th>
               <th>Total</th>
               <th></th>
             </tr>
@@ -69,7 +69,7 @@
               <td style="font-size:.82rem;color:var(--muted);"><?= date('d M', strtotime($p['tanggal_main'])) ?></td>
               <td style="font-weight:700;font-size:.88rem;color:var(--tosca-dk);">Rp <?= number_format($p['total_bayar'],0,',','.') ?></td>
               <td>
-                <a href="<?= base_url() ?>admin/bookings/detail/<?= $p['id_pemesanan'] ?>" class="btn-cs-outline btn" style="font-size:.75rem;padding:.28rem .7rem;">Cek</a>
+                <a href="<?= base_url() ?>admin/bookings/detail/<?= $p['id_pemesanan'] ?>" class="btn-cs-outline btn" style="font-size:.75rem;padding:.28rem .7rem;">Review</a>
               </td>
             </tr>
             <?php endforeach; ?>
@@ -83,8 +83,8 @@
     <div class="col-lg-5">
       <div class="cs-card">
         <div style="padding:1.2rem 1.4rem;border-bottom:1px solid rgba(0,0,0,.07);display:flex;justify-content:space-between;align-items:center;">
-          <h3 style="font-size:1rem;margin:0;">🏟️ Status Lapangan</h3>
-          <a href="<?= base_url() ?>admin/courts" style="font-size:.8rem;color:var(--tosca-dk);text-decoration:none;">Kelola</a>
+          <h3 style="font-size:1rem;margin:0;"><i class="bi bi-building me-2"></i>Court Status</h3>
+          <a href="<?= base_url() ?>admin/courts" style="font-size:.8rem;color:var(--tosca-dk);text-decoration:none;">Manage</a>
         </div>
         <div style="padding:1rem;">
           <?php foreach ($courts as $c): ?>
@@ -98,7 +98,7 @@
                 background:<?= $c['status']==='aktif' ? '#eaf5e9' : '#f5f5f5' ?>;
                 color:<?= $c['status']==='aktif' ? '#2d6a2d' : '#555' ?>;
                 border:1px solid <?= $c['status']==='aktif' ? 'var(--matcha-d)' : '#ccc' ?>;">
-                <?= $c['status'] === 'aktif' ? '● Aktif' : '⚙ Maint.' ?>
+                <?= $c['status'] === 'aktif' ? '<i class="bi bi-circle-fill me-1" style="font-size:.5rem;"></i>Active' : '<i class="bi bi-gear me-1"></i>Maint.' ?>
               </span>
               <form action="<?= base_url() ?>admin/courts/toggle/<?= $c['id_lapangan'] ?>" method="post" style="margin:0;">
                 <?= csrf_field() ?>
@@ -110,7 +110,7 @@
           </div>
           <?php endforeach; ?>
           <a href="<?= base_url() ?>admin/courts/create" class="btn btn-cs-primary mt-3 w-100" style="font-size:.85rem;">
-            <i class="bi bi-plus me-1"></i>Tambah Lapangan
+            <i class="bi bi-plus me-1"></i>Add Court
           </a>
         </div>
       </div>
@@ -120,12 +120,12 @@
   <!-- Recent bookings table -->
   <div class="cs-card mt-4">
     <div style="padding:1.2rem 1.4rem;border-bottom:1px solid rgba(0,0,0,.07);">
-      <h3 style="font-size:1rem;margin:0;">📋 Pemesanan Terbaru</h3>
+      <h3 style="font-size:1rem;margin:0;"><i class="bi bi-calendar2-week me-2"></i>Recent Bookings</h3>
     </div>
     <div style="overflow-x:auto;">
       <table class="cs-table">
         <thead>
-          <tr><th>ID</th><th>Pemain</th><th>Lapangan</th><th>Tanggal Main</th><th>Total</th><th>Status</th><th></th></tr>
+          <tr><th>ID</th><th>Player</th><th>Court</th><th>Play Date</th><th>Total</th><th>Status</th><th></th></tr>
         </thead>
         <tbody>
           <?php foreach ($recent as $r): ?>
@@ -146,7 +146,7 @@
                 <?= ucfirst($r['status_pembayaran']) ?>
               </span>
             </td>
-            <td><a href="<?= base_url() ?>admin/bookings/detail/<?= $r['id_pemesanan'] ?>" class="btn-cs-outline btn" style="font-size:.75rem;padding:.25rem .65rem;">Detail</a></td>
+            <td><a href="<?= base_url() ?>admin/bookings/detail/<?= $r['id_pemesanan'] ?>" class="btn-cs-outline btn" style="font-size:.75rem;padding:.25rem .65rem;">View</a></td>
           </tr>
           <?php endforeach; ?>
         </tbody>

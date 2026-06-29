@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title><?= esc($title ?? 'Admin — CourtServe') ?></title>
+  <title><?= esc($title ?? 'Admin — Rally Club') ?></title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
@@ -122,34 +122,35 @@
   <!-- Sidebar -->
   <aside class="cs-sidebar">
     <a href="<?= base_url() ?>admin/dashboard" class="cs-sidebar-brand">
-      Court<em>Serve</em>
+      Rally Club
       <small>Admin Panel</small>
     </a>
     <nav>
-      <p class="cs-nav-label">Utama</p>
-      <a href="<?= base_url() ?>admin/dashboard" class="cs-nav-link <?= (current_url(true)->getPath() === '/admin/dashboard' || current_url(true)->getPath() === '/admin') ? 'active' : '' ?>">
+      <?php $seg = ltrim(str_replace(base_url(), '', current_url()), '/'); ?>
+      <p class="cs-nav-label">Main</p>
+      <a href="<?= base_url() ?>admin/dashboard" class="cs-nav-link <?= in_array($seg, ['admin/dashboard','admin']) ? 'active' : '' ?>">
         <i class="bi bi-grid-1x2"></i> Dashboard
       </a>
 
-      <p class="cs-nav-label mt-2">Lapangan</p>
-      <a href="<?= base_url() ?>admin/courts" class="cs-nav-link <?= str_starts_with(current_url(true)->getPath(), '/admin/courts') ? 'active' : '' ?>">
-        <i class="bi bi-geo-alt"></i> Kelola Lapangan
+      <p class="cs-nav-label mt-2">Courts</p>
+      <a href="<?= base_url() ?>admin/courts" class="cs-nav-link <?= str_starts_with($seg, 'admin/courts') ? 'active' : '' ?>">
+        <i class="bi bi-geo-alt"></i> Manage Courts
       </a>
 
-      <p class="cs-nav-label mt-2">Pemesanan</p>
-      <a href="<?= base_url() ?>admin/bookings" class="cs-nav-link <?= str_starts_with(current_url(true)->getPath(), '/admin/bookings') ? 'active' : '' ?>">
-        <i class="bi bi-calendar-check"></i> Semua Pemesanan
+      <p class="cs-nav-label mt-2">Bookings</p>
+      <a href="<?= base_url() ?>admin/bookings" class="cs-nav-link <?= str_starts_with($seg, 'admin/bookings') ? 'active' : '' ?>">
+        <i class="bi bi-calendar-check"></i> All Bookings
       </a>
       <a href="<?= base_url() ?>admin/bookings?status=menunggu" class="cs-nav-link">
-        <i class="bi bi-clock-history"></i> Menunggu Validasi
+        <i class="bi bi-clock-history"></i> Pending Validation
       </a>
 
-      <p class="cs-nav-label mt-2">Lainnya</p>
+      <p class="cs-nav-label mt-2">Other</p>
       <a href="<?= base_url() ?>admin/tambahan" class="cs-nav-link">
-        <i class="bi bi-box-seam"></i> Kelola Tambahan
+        <i class="bi bi-box-seam"></i> Manage Add-ons
       </a>
       <a href="<?= base_url() ?>courts" class="cs-nav-link" target="_blank">
-        <i class="bi bi-eye"></i> Lihat Situs
+        <i class="bi bi-eye"></i> View Site
       </a>
     </nav>
     <div class="cs-sidebar-footer">

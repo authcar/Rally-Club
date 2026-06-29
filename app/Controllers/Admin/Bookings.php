@@ -22,7 +22,7 @@ class Bookings extends BaseController
         $bookings = $this->model->getAllWithDetail($status);
 
         return view('admin/bookings/index', [
-            'title'    => 'Kelola Pemesanan — Admin',
+            'title'    => 'Manage Bookings — Admin',
             'bookings' => $bookings,
             'status'   => $status,
         ]);
@@ -31,13 +31,13 @@ class Bookings extends BaseController
     public function detail(int $id)
     {
         $booking = $this->model->getDetailById($id);
-        if (! $booking) return redirect()->to('/admin/bookings')->with('error', 'Pemesanan tidak ditemukan.');
+        if (! $booking) return redirect()->to('/admin/bookings')->with('error', 'Booking not found.');
 
         $slots    = (new DetailPemesananModel())->getByPemesanan($id);
         $tambahan = (new TambahanModel())->getByPemesanan($id);
 
         return view('admin/bookings/detail', [
-            'title'    => 'Detail Pemesanan #' . $id,
+            'title'    => 'Booking #' . $id,
             'booking'  => $booking,
             'slots'    => $slots,
             'tambahan' => $tambahan,
@@ -47,23 +47,23 @@ class Bookings extends BaseController
     public function approve(int $id)
     {
         $booking = $this->model->find($id);
-        if (! $booking) return redirect()->to('/admin/bookings')->with('error', 'Pemesanan tidak ditemukan.');
+        if (! $booking) return redirect()->to('/admin/bookings')->with('error', 'Booking not found.');
 
         $this->model->update($id, ['status_pembayaran' => 'lunas']);
-        return redirect()->to('/admin/bookings')->with('success', 'Pembayaran dikonfirmasi ✓');
+        return redirect()->to('/admin/bookings')->with('success', 'Payment confirmed ✓');
     }
 
     public function reject(int $id)
     {
         $booking = $this->model->find($id);
-        if (! $booking) return redirect()->to('/admin/bookings')->with('error', 'Pemesanan tidak ditemukan.');
+        if (! $booking) return redirect()->to('/admin/bookings')->with('error', 'Booking not found.');
 
-        $catatan = $this->request->getPost('catatan') ?? 'Bukti pembayaran tidak valid.';
+        $catatan = $this->request->getPost('catatan') ?? 'Payment proof is invalid.';
         $this->model->update($id, [
             'status_pembayaran' => 'ditolak',
             'catatan_admin'     => $catatan,
         ]);
 
-        return redirect()->to('/admin/bookings')->with('success', 'Pemesanan ditolak.');
+        return redirect()->to('/admin/bookings')->with('success', 'Booking rejected.');
     }
 }

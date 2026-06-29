@@ -15,25 +15,22 @@
   .slot-btn.booked     { background: #f5c5c5; border-color: #d08080; color: #8b2020; cursor: not-allowed; }
   .slot-btn.maintenance { background: #eee; border-color: #ccc; color: #999; cursor: not-allowed; }
   .slot-btn.malam { position: relative; }
-  .slot-btn.malam::after { content: '🌙'; font-size: .55rem; position: absolute; top: 2px; right: 3px; }
+  .slot-btn.malam::after { content: '\f45d'; font-family: 'bootstrap-icons'; font-size: .6rem; position: absolute; top: 2px; right: 3px; }
   .tambahan-card { background: var(--cream); border: 1.5px solid rgba(0,0,0,.1); border-radius: 10px; padding: .8rem 1rem; cursor: pointer; transition: border-color .2s; }
   .tambahan-card:has(input:checked) { border-color: var(--tosca-dk); background: rgba(126,200,200,.1); }
   .price-summary { background: var(--yellow); border-radius: 14px; padding: 1.2rem 1.4rem; }
   .price-row { display: flex; justify-content: space-between; font-size: .9rem; padding: .3rem 0; }
   .price-total { display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 700; padding-top: .6rem; margin-top: .4rem; border-top: 1.5px solid rgba(0,0,0,.12); font-family: 'Playfair Display', serif; }
-  /* Direction 3 — sticky reserve bar */
   .reserve-sticky {
-    position: sticky; bottom: 1rem; z-index: 6;
     background: var(--card-bg); border: 1px solid rgba(0,0,0,.08);
     border-radius: 18px; padding: 1rem 1.1rem;
-    box-shadow: 0 10px 30px rgba(0,0,0,.08);
   }
 </style>
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
 <div class="container my-5">
-  <a href="<?= base_url() ?>courts" style="color:var(--tosca-dk);text-decoration:none;font-size:.88rem;"><i class="bi bi-arrow-left me-1"></i>Kembali ke daftar lapangan</a>
+  <a href="<?= base_url() ?>courts" style="color:var(--tosca-dk);text-decoration:none;font-size:.88rem;"><i class="bi bi-arrow-left me-1"></i>Back to courts</a>
 
   <div class="row mt-3 g-4">
     <!-- LEFT: Court info -->
@@ -42,8 +39,8 @@
       <?php if ($court['foto']): ?>
       <img src="<?= base_url() ?>uploads/courts/<?= esc($court['foto']) ?>" class="court-hero" alt="<?= esc($court['nama_lapangan']) ?>"/>
       <?php else: ?>
-      <div class="court-hero-placeholder" style="background:<?= $court['jenis']==='indoor' ? 'linear-gradient(135deg,var(--tosca),var(--tosca-dk))' : 'linear-gradient(135deg,var(--matcha),var(--tosca-d))' ?>">
-        🎾
+      <div class="court-hero-placeholder" style="background:<?= $court['jenis']==='indoor' ? 'linear-gradient(135deg,var(--tosca),var(--tosca-dk))' : 'linear-gradient(135deg,var(--matcha),var(--tosca-d))' ?>;color:#fff;">
+        <i class="bi bi-grid-3x3" style="font-size:5rem;"></i>
       </div>
       <?php endif; ?>
 
@@ -51,13 +48,13 @@
 
       <div class="d-flex gap-2 mb-3 flex-wrap">
         <span style="background:<?= $court['jenis']==='indoor' ? 'var(--tosca)' : 'var(--matcha)' ?>;color:<?= $court['jenis']==='indoor' ? 'var(--tosca-dk)' : '#2e4a1e' ?>;border-radius:20px;padding:3px 12px;font-size:.8rem;font-weight:700;">
-          <?= $court['jenis']==='indoor' ? '🏠 Indoor' : '☀️ Outdoor' ?>
+          <?= $court['jenis']==='indoor' ? '<i class="bi bi-house-door me-1"></i>Indoor' : '<i class="bi bi-sun me-1"></i>Outdoor' ?>
         </span>
         <span style="background:var(--yellow);color:var(--ink);border-radius:20px;padding:3px 12px;font-size:.8rem;font-weight:700;">
-          ☀ Siang Rp <?= number_format($court['harga_siang'],0,',','.') ?>/jam
+          <i class="bi bi-sun me-1"></i>Day Rp <?= number_format($court['harga_siang'],0,',','.') ?>/hr
         </span>
-        <span style="background:var(--ink);color:#fff;border-radius:20px;padding:3px 12px;font-size:.8rem;font-weight:700;">
-          🌙 Malam Rp <?= number_format($court['harga_malam'],0,',','.') ?>/jam
+        <span style="background:var(--tosca);color:#fff;border-radius:20px;padding:3px 12px;font-size:.8rem;font-weight:700;">
+          <i class="bi bi-moon-stars me-1"></i>Night Rp <?= number_format($court['harga_malam'],0,',','.') ?>/hr
         </span>
       </div>
 
@@ -65,7 +62,7 @@
 
       <?php if ($court['fasilitas']): ?>
       <div class="mt-3">
-        <p class="section-label mb-2">Fasilitas</p>
+        <p class="section-label mb-2">Facilities</p>
         <?php foreach (explode(',', $court['fasilitas']) as $f): ?>
         <span style="display:inline-block;background:rgba(126,200,200,.15);color:var(--tosca-dk);border-radius:12px;padding:3px 10px;font-size:.78rem;margin:2px;">
           <i class="bi bi-check-circle me-1"></i><?= esc(trim($f)) ?>
@@ -77,7 +74,7 @@
       <!-- Pricing note -->
       <div style="margin-top:1.5rem;background:rgba(126,200,200,.1);border:1px solid var(--tosca);border-radius:12px;padding:1rem 1.2rem;font-size:.84rem;color:var(--tosca-dk);">
         <i class="bi bi-info-circle me-1"></i>
-        Harga <strong>malam</strong> berlaku untuk slot pukul <strong>18:00 – 22:00</strong> (lampu lapangan menyala).
+        <strong>Night</strong> pricing applies for slots from <strong>18:00 – 22:00</strong> (court lights on).
       </div>
     </div>
 
@@ -85,10 +82,10 @@
     <div class="col-lg-7">
       <?php if ($court['status'] !== 'aktif'): ?>
       <div style="background:#fbeaea;border:1px solid #d08080;border-radius:14px;padding:2rem;text-align:center;">
-        <div style="font-size:3rem;">⚙️</div>
-        <h3 style="color:#8b2020;margin:.5rem 0;">Lapangan Sedang Maintenance</h3>
-        <p style="color:#a05050;">Maaf, lapangan ini sedang tidak dapat dipesan. Coba lapangan lain.</p>
-        <a href="<?= base_url() ?>courts" class="btn btn-cs-primary mt-2">Lihat Lapangan Lain</a>
+        <div style="font-size:3rem;"><i class="bi bi-gear-fill" style="color:#d08080;"></i></div>
+        <h3 style="color:#8b2020;margin:.5rem 0;">Court Under Maintenance</h3>
+        <p style="color:#a05050;">Sorry, this court is currently unavailable. Please try another court.</p>
+        <a href="<?= base_url() ?>courts" class="btn btn-cs-primary mt-2">View Other Courts</a>
       </div>
       <?php else: ?>
 
@@ -96,7 +93,7 @@
       <div style="background:var(--yellow);border-radius:14px;padding:1.5rem;margin-bottom:1.5rem;">
         <i class="bi bi-lock me-2"></i>
         <a href="<?= base_url() ?>login" style="color:var(--ink-lt);font-weight:700;">Login</a>
-        atau <a href="<?= base_url() ?>register" style="color:var(--ink-lt);font-weight:700;">Daftar</a> untuk melakukan pemesanan.
+        or <a href="<?= base_url() ?>register" style="color:var(--ink-lt);font-weight:700;">Register</a> to make a booking.
       </div>
       <?php endif; ?>
 
@@ -106,7 +103,7 @@
 
         <!-- Date picker -->
         <div class="mb-4">
-          <label class="section-label d-block mb-2">📅 Pilih Tanggal Main</label>
+          <label class="section-label d-block mb-2"><i class="bi bi-calendar3 me-1"></i>Select Play Date</label>
           <input type="date" name="tanggal_main" id="tanggalInput"
             class="form-control" min="<?= $today ?>"
             value="<?= $today ?>"
@@ -116,15 +113,15 @@
         <!-- Slot grid -->
         <div class="mb-4">
           <div class="d-flex justify-content-between align-items-center mb-2">
-            <label class="section-label">⏰ Pilih Slot Jam (06.00–22.00)</label>
+            <label class="section-label"><i class="bi bi-clock me-1"></i>Select Time Slot (06:00–22:00)</label>
             <span id="selectedCount" style="font-size:.82rem;color:var(--tosca-dk);font-weight:700;"></span>
           </div>
 
           <!-- Legend -->
           <div class="d-flex gap-3 flex-wrap mb-3" style="font-size:.75rem;">
-            <span><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#A8C190;border:1.5px solid #7A9E65;margin-right:4px;vertical-align:middle;"></span>Tersedia</span>
-            <span><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#f5c5c5;border:1.5px solid #d08080;margin-right:4px;vertical-align:middle;"></span>Terisi</span>
-            <span><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#EEE8C4;border:2px solid #D4C97A;margin-right:4px;vertical-align:middle;"></span>Dipilih</span>
+            <span><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#A8C190;border:1.5px solid #7A9E65;margin-right:4px;vertical-align:middle;"></span>Available</span>
+            <span><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#f5c5c5;border:1.5px solid #d08080;margin-right:4px;vertical-align:middle;"></span>Booked</span>
+            <span><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#EEE8C4;border:2px solid #D4C97A;margin-right:4px;vertical-align:middle;"></span>Selected</span>
             <span><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#eee;border:1.5px solid #ccc;margin-right:4px;vertical-align:middle;"></span>Maintenance</span>
           </div>
 
@@ -137,19 +134,25 @@
         <!-- Tambahan -->
         <?php if (! empty($tambahan)): ?>
         <div class="mb-4">
-          <label class="section-label d-block mb-2">🎾 Tambahan Opsional</label>
+          <label class="section-label d-block mb-2"><i class="bi bi-bag-plus me-1"></i>Optional Add-ons</label>
           <div class="row g-2">
             <?php foreach ($tambahan as $item): ?>
             <div class="col-sm-6">
-              <label class="tambahan-card d-flex align-items-center gap-3 m-0">
-                <input type="checkbox" name="tambahan[]" value="<?= $item['id_tambahan'] ?>"
-                  class="tambahan-check" data-harga="<?= $item['harga_sewa'] ?>"
-                  style="accent-color:var(--tosca-dk);width:18px;height:18px;"/>
+              <div class="tambahan-card d-flex align-items-center justify-content-between gap-2"
+                   data-harga="<?= $item['harga_sewa'] ?>" data-id="<?= $item['id_tambahan'] ?>" data-max="<?= (int)$item['stok'] ?>">
                 <div>
                   <div style="font-size:.9rem;font-weight:700;color:var(--ink);"><?= esc($item['nama_item']) ?></div>
                   <div style="font-size:.78rem;color:var(--muted);">Rp <?= number_format($item['harga_sewa'],0,',','.') ?> / <?= esc($item['satuan']) ?></div>
                 </div>
-              </label>
+                <div class="d-flex align-items-center gap-1" style="flex-shrink:0;">
+                  <button type="button" class="qty-btn qty-minus"
+                    style="width:28px;height:28px;border-radius:50%;border:1.5px solid var(--tosca-dk);background:#fff;color:var(--tosca-dk);font-size:1rem;line-height:1;cursor:pointer;font-weight:700;">−</button>
+                  <span class="qty-val" style="min-width:22px;text-align:center;font-weight:700;font-size:.95rem;">0</span>
+                  <button type="button" class="qty-btn qty-plus"
+                    style="width:28px;height:28px;border-radius:50%;border:none;background:var(--tosca-dk);color:#fff;font-size:1rem;line-height:1;cursor:pointer;font-weight:700;">+</button>
+                </div>
+                <input type="hidden" name="tambahan_qty[<?= $item['id_tambahan'] ?>]" value="0" class="tambahan-qty-input"/>
+              </div>
             </div>
             <?php endforeach; ?>
           </div>
@@ -159,11 +162,11 @@
         <!-- Price summary + sticky reserve bar -->
         <div class="reserve-sticky mb-2">
           <div class="price-summary mb-3">
-            <div class="price-row"><span>Slot yang dipilih:</span><span id="summarySlots" style="color:var(--tosca-dk);font-weight:700;">—</span></div>
-            <div class="price-row"><span>Biaya slot:</span><span id="summarySlotTotal">Rp 0</span></div>
-            <div class="price-row"><span>Biaya tambahan:</span><span id="summaryTambahan">Rp 0</span></div>
+            <div class="price-row"><span>Selected slots:</span><span id="summarySlots" style="color:var(--tosca-dk);font-weight:700;">—</span></div>
+            <div class="price-row"><span>Slot cost:</span><span id="summarySlotTotal">Rp 0</span></div>
+            <div class="price-row"><span>Add-ons:</span><span id="summaryTambahan">Rp 0</span></div>
             <div class="price-total">
-              <span>Total Pembayaran</span>
+              <span>Total Payment</span>
               <span id="summaryTotal" style="color:var(--tosca-dk);">Rp 0</span>
             </div>
           </div>
@@ -172,11 +175,11 @@
           <?php if (session()->get('user_id')): ?>
           <button type="submit" class="btn btn-cs-primary w-100" id="submitBtn" disabled
             style="border-radius:25px;padding:.7rem;font-size:1rem;">
-            <i class="bi bi-calendar-check me-2"></i>Pesan Sekarang
+            <i class="bi bi-calendar-check me-2"></i>Book Now
           </button>
           <?php else: ?>
           <a href="<?= base_url() ?>login" class="btn btn-cs-primary w-100" style="border-radius:25px;padding:.7rem;font-size:1rem;text-align:center;">
-            Login untuk Memesan
+            Login to Book
           </a>
           <?php endif; ?>
         </div>
@@ -223,7 +226,7 @@ function renderGrid() {
     btn.className = 'slot-btn';
     if (isMalam) btn.classList.add('malam');
 
-    if (isBooked)   { btn.classList.add('booked');      btn.title = 'Sudah dipesan'; }
+    if (isBooked)   { btn.classList.add('booked');      btn.title = 'Already booked'; }
     else if (isMaint) { btn.classList.add('maintenance'); btn.title = 'Maintenance'; }
     else if (isSelected) { btn.classList.add('selected'); }
     else { btn.classList.add('available'); }
@@ -273,8 +276,10 @@ function updateSummary() {
 
   // Tambahan total
   let tambahanTotal = 0;
-  document.querySelectorAll('.tambahan-check:checked').forEach(cb => {
-    tambahanTotal += parseInt(cb.dataset.harga);
+  document.querySelectorAll('.tambahan-card').forEach(card => {
+    const qty   = parseInt(card.querySelector('.qty-val').textContent) || 0;
+    const harga = parseInt(card.dataset.harga) || 0;
+    tambahanTotal += qty * harga;
   });
 
   const total = slotTotal + tambahanTotal;
@@ -284,7 +289,7 @@ function updateSummary() {
   document.getElementById('summarySlotTotal').textContent = formatRp(slotTotal);
   document.getElementById('summaryTambahan').textContent  = formatRp(tambahanTotal);
   document.getElementById('summaryTotal').textContent     = formatRp(total);
-  document.getElementById('selectedCount').textContent    = count ? count + ' slot dipilih' : '';
+  document.getElementById('selectedCount').textContent    = count ? count + ' slot(s) selected' : '';
 
   const submitBtn = document.getElementById('submitBtn');
   if (submitBtn) submitBtn.disabled = count === 0;
@@ -296,9 +301,37 @@ document.getElementById('tanggalInput')?.addEventListener('change', e => {
   loadSlots(e.target.value);
 });
 
-// Tambahan change
-document.querySelectorAll('.tambahan-check').forEach(cb => {
-  cb.addEventListener('change', updateSummary);
+// Quantity buttons
+document.querySelectorAll('.tambahan-card').forEach(card => {
+  const minusBtn = card.querySelector('.qty-minus');
+  const plusBtn  = card.querySelector('.qty-plus');
+  const valSpan  = card.querySelector('.qty-val');
+  const hiddenInput = card.querySelector('.tambahan-qty-input');
+  const max = parseInt(card.dataset.max) || 99;
+
+  plusBtn.addEventListener('click', () => {
+    let qty = parseInt(valSpan.textContent) || 0;
+    if (qty < max) {
+      qty++;
+      valSpan.textContent = qty;
+      hiddenInput.value   = qty;
+      card.style.borderColor = qty > 0 ? 'var(--tosca-dk)' : '';
+      card.style.background  = qty > 0 ? 'rgba(126,200,200,.08)' : '';
+      updateSummary();
+    }
+  });
+
+  minusBtn.addEventListener('click', () => {
+    let qty = parseInt(valSpan.textContent) || 0;
+    if (qty > 0) {
+      qty--;
+      valSpan.textContent = qty;
+      hiddenInput.value   = qty;
+      card.style.borderColor = qty > 0 ? 'var(--tosca-dk)' : '';
+      card.style.background  = qty > 0 ? 'rgba(126,200,200,.08)' : '';
+      updateSummary();
+    }
+  });
 });
 
 // Init

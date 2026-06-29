@@ -17,7 +17,7 @@ class Courts extends BaseController
     public function index()
     {
         return view('admin/courts/index', [
-            'title'   => 'Kelola Lapangan — Admin',
+            'title'   => 'Manage Courts — Admin',
             'courts'  => $this->model->findAll(),
         ]);
     }
@@ -25,9 +25,9 @@ class Courts extends BaseController
     public function create()
     {
         return view('admin/courts/form', [
-            'title'  => 'Tambah Lapangan — Admin',
+            'title'  => 'Add Court — Admin',
             'court'  => null,
-            'action' => '/admin/courts/store',
+            'action' => base_url('admin/courts/store'),
         ]);
     }
 
@@ -44,7 +44,6 @@ class Courts extends BaseController
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
-        // Handle photo upload
         $fotoName = null;
         $foto = $this->request->getFile('foto');
         if ($foto && $foto->isValid() && ! $foto->hasMoved()) {
@@ -63,25 +62,25 @@ class Courts extends BaseController
             'status'        => 'aktif',
         ]);
 
-        return redirect()->to('/admin/courts')->with('success', 'Lapangan berhasil ditambahkan.');
+        return redirect()->to('/admin/courts')->with('success', 'Court added successfully.');
     }
 
     public function edit(int $id)
     {
         $court = $this->model->find($id);
-        if (! $court) return redirect()->to('/admin/courts')->with('error', 'Lapangan tidak ditemukan.');
+        if (! $court) return redirect()->to('/admin/courts')->with('error', 'Court not found.');
 
         return view('admin/courts/form', [
-            'title'  => 'Edit Lapangan — Admin',
+            'title'  => 'Edit Court — Admin',
             'court'  => $court,
-            'action' => '/admin/courts/update/' . $id,
+            'action' => base_url('admin/courts/update/' . $id),
         ]);
     }
 
     public function update(int $id)
     {
         $court = $this->model->find($id);
-        if (! $court) return redirect()->to('/admin/courts')->with('error', 'Lapangan tidak ditemukan.');
+        if (! $court) return redirect()->to('/admin/courts')->with('error', 'Court not found.');
 
         $rules = [
             'nama_lapangan' => 'required|max_length[100]',
@@ -111,18 +110,18 @@ class Courts extends BaseController
         }
 
         $this->model->update($id, $data);
-        return redirect()->to('/admin/courts')->with('success', 'Lapangan berhasil diperbarui.');
+        return redirect()->to('/admin/courts')->with('success', 'Court updated successfully.');
     }
 
     public function toggleStatus(int $id)
     {
         $this->model->toggleStatus($id);
-        return redirect()->to('/admin/courts')->with('success', 'Status lapangan diperbarui.');
+        return redirect()->to('/admin/courts')->with('success', 'Court status updated.');
     }
 
     public function delete(int $id)
     {
         $this->model->delete($id);
-        return redirect()->to('/admin/courts')->with('success', 'Lapangan berhasil dihapus.');
+        return redirect()->to('/admin/courts')->with('success', 'Court deleted successfully.');
     }
 }

@@ -24,10 +24,32 @@
 <div class="auth-wrap">
   <div class="auth-card">
     <div class="auth-header">
-      <!-- tennis ball deco -->
-      <div style="width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d9e84a,#b5c728);margin:0 auto 1rem;box-shadow:0 6px 20px rgba(0,0,0,.25);"></div>
-      <h2>Selamat Datang</h2>
-      <p>Login ke akun CourtServe Anda</p>
+      <!-- Realistic tennis ball SVG -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" style="display:block;margin:0 auto 1rem;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35));">
+        <defs>
+          <radialGradient id="ballGrad" cx="38%" cy="32%" r="65%">
+            <stop offset="0%"   stop-color="#e8f74e"/>
+            <stop offset="55%"  stop-color="#c5d820"/>
+            <stop offset="100%" stop-color="#8fa010"/>
+          </radialGradient>
+          <clipPath id="ballClip"><circle cx="30" cy="30" r="28"/></clipPath>
+        </defs>
+        <!-- base sphere -->
+        <circle cx="30" cy="30" r="28" fill="url(#ballGrad)"/>
+        <!-- seam curves (white, clipped to ball) -->
+        <g clip-path="url(#ballClip)" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round">
+          <!-- left seam -->
+          <path d="M14 10 C4 22, 4 38, 14 50"/>
+          <path d="M14 10 C24 18, 24 42, 14 50"/>
+          <!-- right seam -->
+          <path d="M46 10 C56 22, 56 38, 46 50"/>
+          <path d="M46 10 C36 18, 36 42, 46 50"/>
+        </g>
+        <!-- specular highlight -->
+        <ellipse cx="22" cy="18" rx="7" ry="4" fill="rgba(255,255,255,.28)" transform="rotate(-30 22 18)"/>
+      </svg>
+      <h2>Welcome Back</h2>
+      <p>Sign in to your Rally Club account</p>
     </div>
     <div class="auth-body">
 
@@ -49,28 +71,28 @@
         <?= csrf_field() ?>
         <div class="mb-3">
           <label class="form-label-cs">Email</label>
-          <input type="email" name="email" class="form-control form-control-cs" value="<?= old('email') ?>" placeholder="nama@email.com" required/>
+          <input type="email" name="email" class="form-control form-control-cs" value="<?= old('email') ?>" placeholder="your@email.com" required/>
         </div>
         <div class="mb-4">
           <label class="form-label-cs">Password</label>
-          <input type="password" name="password" class="form-control form-control-cs" placeholder="••••••••" required/>
+          <input type="password" name="password" class="form-control form-control-cs" placeholder="Enter your password" required/>
         </div>
-        <button type="submit" class="btn btn-cs-primary w-100" style="border-radius:25px;padding:.65rem;">Masuk</button>
+        <button type="submit" class="btn btn-cs-primary w-100" style="border-radius:25px;padding:.65rem;">Sign In</button>
       </form>
 
-      <div class="divider"><span>atau</span></div>
+      <div class="divider"><span>or</span></div>
 
       <div class="text-center">
-        <p style="font-size:.88rem;color:var(--muted);">Belum punya akun? <a href="<?= base_url() ?>register" style="color:var(--tosca-dk);font-weight:700;">Daftar sekarang</a></p>
+        <p style="font-size:.88rem;color:var(--muted);">Don't have an account? <a href="<?= base_url() ?>register" style="color:var(--tosca-dk);font-weight:700;">Register now</a></p>
       </div>
 
-      <!-- Demo credentials hint -->
       <div style="margin-top:1.2rem;background:var(--cream);border-radius:10px;padding:.8rem 1rem;font-size:.78rem;color:var(--muted);">
         <strong style="color:var(--ink-lt);">Demo:</strong><br>
         Admin → admin@courtserve.id / password<br>
-        Pemain → dito@mail.com / password
+        Player → dito@mail.com / password
       </div>
     </div>
   </div>
 </div>
 <?= $this->endSection() ?>
+

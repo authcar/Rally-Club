@@ -3,12 +3,12 @@
 <div class="cs-content">
   <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
-      <p class="section-label mb-0" style="font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tosca-d);">Manajemen</p>
-      <h2 style="font-size:1.5rem;margin:0;">Sewa Tambahan</h2>
-      <p style="font-size:.85rem;color:var(--muted);margin:.2rem 0 0;">Raket, bola, sewa pelatih (coach), ballboy, dll.</p>
+      <p class="section-label mb-0" style="font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tosca-d);">Management</p>
+      <h2 style="font-size:1.5rem;margin:0;">Add-on Rentals</h2>
+      <p style="font-size:.85rem;color:var(--muted);margin:.2rem 0 0;">Racket, ball, coach rental, ballboy, etc.</p>
     </div>
     <button type="button" class="btn btn-cs-primary" data-bs-toggle="modal" data-bs-target="#addModal">
-      <i class="bi bi-plus me-1"></i>Tambah Item
+      <i class="bi bi-plus me-1"></i>Add Item
     </button>
   </div>
 
@@ -21,11 +21,11 @@
   <div class="cs-card" style="overflow-x:auto;">
     <table class="cs-table">
       <thead>
-        <tr><th>Item</th><th>Harga Sewa</th><th>Stok</th><th>Satuan</th><th>Status</th><th>Aksi</th></tr>
+        <tr><th>Item</th><th>Rental Price</th><th>Stock</th><th>Unit</th><th>Status</th><th>Actions</th></tr>
       </thead>
       <tbody>
         <?php if (empty($tambahan)): ?>
-        <tr><td colspan="6" style="text-align:center;padding:2rem;color:var(--muted);">Belum ada item tambahan. Tambahkan raket, bola, atau pelatih.</td></tr>
+        <tr><td colspan="6" style="text-align:center;padding:2rem;color:var(--muted);">No add-on items yet. Add a racket, ball, or coach.</td></tr>
         <?php else: ?>
         <?php foreach ($tambahan as $t): ?>
         <tr>
@@ -40,7 +40,7 @@
           <td style="color:var(--muted);"><?= esc($t['satuan']) ?></td>
           <td>
             <?php if ($t['is_active']): ?>
-            <span class="badge-aktif">● Aktif</span>
+            <span class="badge-aktif"><i class="bi bi-circle-fill me-1" style="font-size:.5rem;"></i>Active</span>
             <?php else: ?>
             <span class="badge-maint">Nonaktif</span>
             <?php endif; ?>
@@ -48,9 +48,9 @@
           <td>
             <div class="d-flex gap-1 flex-wrap">
               <button type="button" class="btn btn-cs-outline" style="font-size:.75rem;padding:.28rem .7rem;" data-bs-toggle="modal" data-bs-target="#editModal<?= $t['id_tambahan'] ?>">Edit</button>
-              <form action="<?= base_url() ?>admin/tambahan/delete/<?= $t['id_tambahan'] ?>" method="post" style="margin:0;" onsubmit="return confirm('Hapus item ini?')">
+              <form action="<?= base_url() ?>admin/tambahan/delete/<?= $t['id_tambahan'] ?>" method="post" style="margin:0;" onsubmit="return confirm('Delete this item?')">
                 <?= csrf_field() ?>
-                <button type="submit" class="btn btn-cs-danger" style="font-size:.75rem;padding:.28rem .7rem;">Hapus</button>
+                <button type="submit" class="btn btn-cs-danger" style="font-size:.75rem;padding:.28rem .7rem;">Delete</button>
               </form>
             </div>
           </td>
@@ -69,15 +69,15 @@
       <form action="<?= base_url() ?>admin/tambahan/store" method="post">
         <?= csrf_field() ?>
         <div class="modal-header" style="border-bottom:1px solid rgba(0,0,0,.07);">
-          <h5 class="modal-title" style="font-size:1.1rem;">Tambah Item Sewa</h5>
+          <h5 class="modal-title" style="font-size:1.1rem;">Add Rental Item</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body">
           <?= $this->include('admin/tambahan/_fields', ['item' => null]) ?>
         </div>
         <div class="modal-footer" style="border-top:1px solid rgba(0,0,0,.07);">
-          <button type="button" class="btn btn-cs-outline" data-bs-dismiss="modal">Batal</button>
-          <button type="submit" class="btn btn-cs-primary">Simpan</button>
+          <button type="button" class="btn btn-cs-outline" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-cs-primary">Save</button>
         </div>
       </form>
     </div>
@@ -99,8 +99,8 @@
           <?= $this->include('admin/tambahan/_fields', ['item' => $t]) ?>
         </div>
         <div class="modal-footer" style="border-top:1px solid rgba(0,0,0,.07);">
-          <button type="button" class="btn btn-cs-outline" data-bs-dismiss="modal">Batal</button>
-          <button type="submit" class="btn btn-cs-primary">Perbarui</button>
+          <button type="button" class="btn btn-cs-outline" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-cs-primary">Update</button>
         </div>
       </form>
     </div>

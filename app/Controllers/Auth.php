@@ -11,7 +11,7 @@ class Auth extends BaseController
         if (session()->get('user_id')) {
             return $this->redirectByRole();
         }
-        return view('auth/login', ['title' => 'Login — CourtServe']);
+        return view('auth/login', ['title' => 'Login — Rally Club']);
     }
 
     public function loginProcess()
@@ -29,7 +29,7 @@ class Auth extends BaseController
         $user  = $model->findByEmail($this->request->getPost('email'));
 
         if (! $user || ! password_verify($this->request->getPost('password'), $user['password'])) {
-            return redirect()->back()->withInput()->with('error', 'Email atau password salah.');
+            return redirect()->back()->withInput()->with('error', 'Incorrect email or password.');
         }
 
         session()->set([
@@ -48,7 +48,7 @@ class Auth extends BaseController
         if (session()->get('user_id')) {
             return $this->redirectByRole();
         }
-        return view('auth/register', ['title' => 'Daftar Akun — CourtServe']);
+        return view('auth/register', ['title' => 'Register — Rally Club']);
     }
 
     public function registerProcess()
@@ -64,8 +64,8 @@ class Auth extends BaseController
         ];
 
         $messages = [
-            'email'    => ['is_unique' => 'Email sudah terdaftar.'],
-            'konfirmasi_password' => ['matches' => 'Konfirmasi password tidak cocok.'],
+            'email'    => ['is_unique' => 'This email is already registered.'],
+            'konfirmasi_password' => ['matches' => 'Password confirmation does not match.'],
         ];
 
         if (! $this->validate($rules, $messages)) {
@@ -80,13 +80,13 @@ class Auth extends BaseController
             'role'     => 'pemain',
         ]);
 
-        return redirect()->to('/login')->with('success', 'Akun berhasil dibuat! Silakan login.');
+        return redirect()->to('/login')->with('success', 'Account created successfully! Please log in.');
     }
 
     public function logout()
     {
         session()->destroy();
-        return redirect()->to('/login')->with('success', 'Berhasil logout.');
+        return redirect()->to('/login')->with('success', 'You have been logged out.');
     }
 
     private function redirectByRole()

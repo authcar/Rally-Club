@@ -14,24 +14,22 @@ class Booking extends BaseController
         $userId      = session()->get('user_id');
         $idLapangan  = (int) $this->request->getPost('id_lapangan');
         $tanggal     = $this->request->getPost('tanggal_main');
-        $slots       = $this->request->getPost('slots');        // array of "HH:MM"
-        $tambahanIds = $this->request->getPost('tambahan') ?? [];
+        $slots       = $this->request->getPost('slots');
+        $tambahanQty = $this->request->getPost('tambahan_qty') ?? [];
 
-        // Basic validation
         if (! $idLapangan || ! $tanggal || empty($slots)) {
-            return redirect()->back()->with('error', 'Pilih lapangan, tanggal, dan minimal 1 slot jam.');
+            return redirect()->back()->with('error', 'Please select a court, date, and at least 1 time slot.');
         }
 
-        // Date must be today or future
         if ($tanggal < date('Y-m-d')) {
-            return redirect()->back()->with('error', 'Tidak dapat memesan untuk tanggal yang sudah lewat.');
+            return redirect()->back()->with('error', 'Cannot book for a past date.');
         }
 
         $lapanganModel = new LapanganModel();
         $court         = $lapanganModel->find($idLapangan);
 
         if (! $court || $court['status'] !== 'aktif') {
-            return redirect()->back()->with('error', 'Lapangan tidak tersedia.');
+            return redirect()->back()->with('error', 'This court is not available.');
         }
 
         $db = \Config\Database::connect();
@@ -39,17 +37,12 @@ class Booking extends BaseController
 
         try {
             // ── Concurrency control (pessimistic locking) ──────────────────
-            // Lock the court row FOR UPDATE. Any other booking for the SAME
-            // court must wait here until we commit/rollback, so two users can
-            // never pass the conflict check at the same instant (no double-booking).
             $locked = $lapanganModel->lockCourtForUpdate($idLapangan);
             if (! $locked || $locked['status'] !== 'aktif') {
                 $db->transRollback();
-                return redirect()->back()->with('error', 'Lapangan tidak tersedia.');
+                return redirect()->back()->with('error', 'This court is not available.');
             }
 
-            // Re-check conflicts INSIDE the lock with a locking read, so it sees
-            // any slot a competing transaction committed while we were waiting.
             $alreadyBooked = array_column(
                 $lapanganModel->getBookedSlotsForUpdate($idLapangan, $tanggal),
                 'jam_ke'
@@ -59,12 +52,12 @@ class Booking extends BaseController
                     $db->transRollback();
                     return redirect()->back()->with(
                         'error',
-                        "Maaf, slot jam {$slot} baru saja dipesan pengguna lain. Silakan pilih jam yang lain."
+                        "Sorry, the {$slot} slot was just booked by another user. Please choose a different time."
                     );
                 }
             }
 
-            // ── Calculate pricing (court x duration, by day/night rate) ─────
+            // ── Calculate pricing ─────────────────────────────────────────
             $details   = [];
             $totalSlot = 0;
             foreach ($slots as $slot) {
@@ -76,23 +69,24 @@ class Booking extends BaseController
                 $details[]  = ['jam_ke' => $slot . ':00', 'harga_slot' => $harga, 'tipe_harga' => $tipe];
             }
 
-            // ── Tambahan items (racket/ball/coach) ─────────────────────────
+            // ── Add-on items ──────────────────────────────────────────────
             $tambahanList  = [];
             $totalTambahan = 0;
-            if (! empty($tambahanIds)) {
+            if (! empty($tambahanQty)) {
                 $tambahanModel = new TambahanModel();
-                foreach ($tambahanIds as $tid) {
+                foreach ($tambahanQty as $tid => $qty) {
+                    $qty  = (int) $qty;
+                    if ($qty <= 0) continue;
                     $item = $tambahanModel->find((int) $tid);
-                    if ($item && $item['is_active'] && $item['stok'] > 0) {
-                        $tambahanList[] = $item;
-                        $totalTambahan += $item['harga_sewa'];
+                    if ($item && $item['is_active'] && $item['stok'] >= $qty) {
+                        $tambahanList[] = array_merge($item, ['qty_ordered' => $qty]);
+                        $totalTambahan += $item['harga_sewa'] * $qty;
                     }
                 }
             }
 
             $totalBayar = $totalSlot + $totalTambahan;
 
-            // ── Insert booking + details + extras (all inside the lock) ─────
             $pemesananModel = new PemesananModel();
             $pemesananModel->insert([
                 'id_user'           => $userId,
@@ -114,21 +108,21 @@ class Booking extends BaseController
                 $db->table('pemesanan_tambahan')->insert([
                     'id_pemesanan' => $idPemesanan,
                     'id_tambahan'  => $item['id_tambahan'],
-                    'qty'          => 1,
-                    'subtotal'     => $item['harga_sewa'],
+                    'qty'          => $item['qty_ordered'],
+                    'subtotal'     => $item['harga_sewa'] * $item['qty_ordered'],
                 ]);
             }
 
             if ($db->transStatus() === false) {
                 $db->transRollback();
-                return redirect()->back()->with('error', 'Terjadi kesalahan sistem. Coba lagi.');
+                return redirect()->back()->with('error', 'A system error occurred. Please try again.');
             }
 
-            $db->transCommit();   // releases the court lock
+            $db->transCommit();
         } catch (\Throwable $e) {
             $db->transRollback();
-            log_message('error', 'Booking gagal: {msg}', ['msg' => $e->getMessage()]);
-            return redirect()->back()->with('error', 'Terjadi kesalahan sistem. Coba lagi.');
+            log_message('error', 'Booking failed: {msg}', ['msg' => $e->getMessage()]);
+            return redirect()->back()->with('error', 'A system error occurred. Please try again.');
         }
 
         return redirect()->to('/booking/success/' . $idPemesanan);
@@ -136,20 +130,20 @@ class Booking extends BaseController
 
     public function success(int $id)
     {
-        $userId = session()->get('user_id');
-        $model  = new PemesananModel();
+        $userId  = session()->get('user_id');
+        $model   = new PemesananModel();
         $booking = $model->getDetailById($id);
 
         if (! $booking || $booking['id_user'] != $userId) {
-            return redirect()->to('/courts')->with('error', 'Pemesanan tidak ditemukan.');
+            return redirect()->to('/courts')->with('error', 'Booking not found.');
         }
 
-        $detailModel = new DetailPemesananModel();
-        $slots       = $detailModel->getByPemesanan($id);
+        $detailModel  = new DetailPemesananModel();
+        $slots        = $detailModel->getByPemesanan($id);
         $tambahanList = (new TambahanModel())->getByPemesanan($id);
 
         return view('booking/success', [
-            'title'    => 'Pemesanan Berhasil — CourtServe',
+            'title'    => 'Booking Confirmed — Rally Club',
             'booking'  => $booking,
             'slots'    => $slots,
             'tambahan' => $tambahanList,
@@ -158,12 +152,12 @@ class Booking extends BaseController
 
     public function history()
     {
-        $userId  = session()->get('user_id');
-        $model   = new PemesananModel();
+        $userId   = session()->get('user_id');
+        $model    = new PemesananModel();
         $bookings = $model->getByUser($userId);
 
         return view('booking/history', [
-            'title'    => 'Riwayat Pemesanan — CourtServe',
+            'title'    => 'Booking History — Rally Club',
             'bookings' => $bookings,
         ]);
     }
@@ -175,21 +169,21 @@ class Booking extends BaseController
         $booking = $model->find($id);
 
         if (! $booking || $booking['id_user'] != $userId) {
-            return redirect()->to('/booking/history')->with('error', 'Pemesanan tidak ditemukan.');
+            return redirect()->to('/booking/history')->with('error', 'Booking not found.');
         }
 
         $file = $this->request->getFile('bukti_bayar');
         if (! $file || ! $file->isValid()) {
-            return redirect()->back()->with('error', 'File tidak valid.');
+            return redirect()->back()->with('error', 'Invalid file.');
         }
 
         $allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
         if (! in_array($file->getMimeType(), $allowedTypes)) {
-            return redirect()->back()->with('error', 'File harus berupa gambar (JPG/PNG/WebP).');
+            return redirect()->back()->with('error', 'File must be an image (JPG/PNG/WebP).');
         }
 
         if ($file->getSize() > 2 * 1024 * 1024) {
-            return redirect()->back()->with('error', 'Ukuran file maksimal 2MB.');
+            return redirect()->back()->with('error', 'File size must not exceed 2MB.');
         }
 
         $newName = $file->getRandomName();
@@ -197,6 +191,6 @@ class Booking extends BaseController
 
         $model->update($id, ['bukti_bayar' => $newName]);
 
-        return redirect()->to('/booking/success/' . $id)->with('success', 'Bukti pembayaran berhasil diupload!');
+        return redirect()->to('/booking/success/' . $id)->with('success', 'Payment proof uploaded successfully!');
     }
 }

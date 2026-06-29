@@ -1,7 +1,7 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('styles') ?>
 <style>
-  /* ── Bento hero (Direction 3 layout, CourtServe tokens) ── */
+  /* ── Bento hero (Direction 3 layout) ── */
   .bento-wrap { padding: 2rem 0 1rem; }
   .bento-grid {
     display: grid; gap: 14px;
@@ -15,10 +15,14 @@
     color: #fff; position: relative; overflow: hidden;
     display: flex; flex-direction: column; justify-content: space-between;
     min-height: 230px;
+    user-select: none; -webkit-user-select: none;
   }
   .bento-hero::before {
     content: ''; position: absolute; inset: 0;
     background: repeating-linear-gradient(45deg,transparent,transparent 28px,rgba(255,255,255,.04) 28px,rgba(255,255,255,.04) 29px);
+  }
+  .bento-stat, .bento-accent, .bento-soft, .bento-ink {
+    user-select: none; -webkit-user-select: none;
   }
   .bento-hero .ball-deco {
     position: absolute; right: -18px; top: -18px;
@@ -56,6 +60,7 @@
   .court-img-placeholder {
     height: 180px; display: flex; align-items: center; justify-content: center;
     font-size: 3rem;
+    user-select: none; -webkit-user-select: none;
   }
   .price-badge {
     display: inline-block;
@@ -82,27 +87,27 @@
       <!-- Big intro tile -->
       <div class="bento-tile bento-hero">
         <div class="ball-deco"></div>
-        <p class="section-label position-relative" style="color:rgba(255,255,255,.75);">Pilih Lapangan Anda</p>
+        <p class="section-label position-relative" style="color:rgba(255,255,255,.75);">Choose Your Court</p>
         <div class="position-relative">
           <h1 style="color:#fff;font-size:clamp(1.6rem,3.4vw,2.6rem);max-width:460px;line-height:1.15;margin-bottom:.5rem;">
-            Lapangan Tenis <em style="font-style:italic;color:var(--yellow);">Premium</em>
+            <em style="font-style:italic;color:var(--yellow);">Premium</em> Tennis Courts
           </h1>
           <p style="color:rgba(255,255,255,.85);max-width:380px;font-size:.92rem;margin:0;">
-            Booking cepat, ketersediaan real-time. Buka setiap hari 06.00–22.00.
+            Fast booking, real-time availability. Open every day 06:00–22:00.
           </p>
         </div>
       </div>
 
       <!-- Accent stat: lapangan tersedia -->
       <div class="bento-tile bento-accent bento-stat">
-        <span class="section-label" style="color:#6b6326;">Lapangan tersedia</span>
-        <div><span class="stat-num"><?= $stats['total'] ?></span><span style="font-size:.9rem;opacity:.7;"> lapangan</span></div>
+        <span class="section-label" style="color:#6b6326;">Courts available</span>
+        <div><span class="stat-num"><?= $stats['total'] ?></span><span style="font-size:.9rem;opacity:.7;"> courts</span></div>
       </div>
 
       <!-- Stat: booking hari ini -->
       <div class="bento-tile bento-soft bento-stat">
-        <span class="section-label">Booking hari ini</span>
-        <div><span class="stat-num" style="color:var(--tosca-dk);"><?= $stats['bookingHariIni'] ?></span><span style="font-size:.9rem;color:var(--muted);"> slot</span></div>
+        <span class="section-label">Today's bookings</span>
+        <div><span class="stat-num" style="color:var(--tosca-dk);"><?= $stats['bookingHariIni'] ?></span><span style="font-size:.9rem;color:var(--muted);"> slots</span></div>
       </div>
 
       <!-- Stat: indoor -->
@@ -126,7 +131,7 @@
   <div class="container d-flex gap-2 flex-wrap align-items-center">
     <span style="font-size:.8rem;color:var(--muted);margin-right:.5rem;">Filter:</span>
     <a href="<?= base_url() ?>courts" class="filter-btn <?= !$jenis ? 'active' : '' ?>">
-      <i class="bi bi-grid-3x3-gap"></i> Semua
+      <i class="bi bi-grid-3x3-gap"></i> All
     </a>
     <a href="<?= base_url() ?>courts?jenis=indoor" class="filter-btn <?= $jenis==='indoor' ? 'active' : '' ?>">
       <i class="bi bi-house-door"></i> Indoor
@@ -141,9 +146,9 @@
 <div class="container my-5">
   <?php if (empty($courts)): ?>
     <div class="text-center py-5">
-      <div style="font-size:3rem;margin-bottom:1rem;">🏟️</div>
-      <h3 style="color:var(--muted);">Belum ada lapangan tersedia.</h3>
-      <p style="color:var(--muted);">Coba filter yang lain atau kembali lagi nanti.</p>
+      <div style="font-size:3rem;margin-bottom:1rem;"><i class="bi bi-building" style="color:var(--tosca);"></i></div>
+      <h3 style="color:var(--muted);">No courts available.</h3>
+      <p style="color:var(--muted);">Try a different filter or check back later.</p>
     </div>
   <?php else: ?>
   <div class="row g-4" data-animate-group>
@@ -155,8 +160,8 @@
         <?php if ($court['foto']): ?>
         <img src="<?= base_url() ?>uploads/courts/<?= esc($court['foto']) ?>" class="court-img" alt="<?= esc($court['nama_lapangan']) ?>"/>
         <?php else: ?>
-        <div class="court-img-placeholder" style="background:<?= $court['jenis']==='indoor' ? 'linear-gradient(135deg,var(--tosca) 40%,var(--tosca-dk))' : 'linear-gradient(135deg,var(--matcha) 40%,var(--tosca-d))' ?>">
-          🎾
+        <div class="court-img-placeholder" style="background:<?= $court['jenis']==='indoor' ? 'linear-gradient(135deg,var(--tosca) 40%,var(--tosca-dk))' : 'linear-gradient(135deg,var(--matcha) 40%,var(--tosca-d))' ?>;color:#fff;">
+          <i class="bi bi-grid-3x3" style="font-size:3rem;"></i>
         </div>
         <?php endif; ?>
 
@@ -164,14 +169,14 @@
           <!-- Tags -->
           <div class="d-flex align-items-center gap-2 mb-2">
             <span class="fasilitas-tag">
-              <?= $court['jenis'] === 'indoor' ? '🏠 Indoor' : '☀️ Outdoor' ?>
+              <?= $court['jenis'] === 'indoor' ? '<i class="bi bi-house-door me-1"></i>Indoor' : '<i class="bi bi-sun me-1"></i>Outdoor' ?>
             </span>
             <span class="badge-<?= $court['status'] === 'aktif' ? 'aktif' : 'maint' ?>"
                   style="font-size:.72rem;border-radius:10px;padding:2px 9px;font-weight:700;
                   background:<?= $court['status']==='aktif' ? '#eaf5e9' : '#f5f5f5' ?>;
                   color:<?= $court['status']==='aktif' ? '#2d6a2d' : '#555' ?>;
                   border:1px solid <?= $court['status']==='aktif' ? 'var(--matcha-d)' : '#ccc' ?>;">
-              <?= $court['status'] === 'aktif' ? '● Tersedia' : '⚙ Maintenance' ?>
+              <?= $court['status'] === 'aktif' ? '<i class="bi bi-circle-fill me-1" style="font-size:.5rem;"></i>Available' : '<i class="bi bi-gear me-1"></i>Maintenance' ?>
             </span>
           </div>
 
@@ -191,17 +196,17 @@
 
           <!-- Price -->
           <div class="d-flex gap-2 align-items-center mt-3 mb-4">
-            <span class="price-badge">☀ Rp <?= number_format($court['harga_siang'],0,',','.') ?>/jam</span>
-            <span class="price-badge" style="background:var(--ink);color:#fff;">🌙 Rp <?= number_format($court['harga_malam'],0,',','.') ?>/jam</span>
+            <span class="price-badge"><i class="bi bi-sun me-1"></i>Rp <?= number_format($court['harga_siang'],0,',','.') ?>/hr</span>
+            <span class="price-badge" style="background:var(--tosca-dk);color:#fff;"><i class="bi bi-moon-stars me-1"></i>Rp <?= number_format($court['harga_malam'],0,',','.') ?>/hr</span>
           </div>
 
           <!-- CTA -->
           <?php if ($court['status'] === 'aktif'): ?>
           <a href="<?= base_url() ?>courts/<?= $court['id_lapangan'] ?>" class="btn btn-cs-primary w-100">
-            Lihat & Pesan <i class="bi bi-arrow-right ms-1"></i>
+            View & Book <i class="bi bi-arrow-right ms-1"></i>
           </a>
           <?php else: ?>
-          <button class="btn w-100" disabled style="background:#eee;color:#999;border-radius:25px;padding:.55rem;">Sedang Maintenance</button>
+          <button class="btn w-100" disabled style="background:#eee;color:#999;border-radius:25px;padding:.55rem;">Under Maintenance</button>
           <?php endif; ?>
         </div>
       </div>

@@ -17,7 +17,7 @@ class Tambahan extends BaseController
     public function index()
     {
         return view('admin/tambahan/index', [
-            'title'    => 'Kelola Tambahan — Admin',
+            'title'    => 'Manage Add-ons — Admin',
             'tambahan' => $this->model->orderBy('id_tambahan', 'ASC')->findAll(),
         ]);
     }
@@ -43,14 +43,14 @@ class Tambahan extends BaseController
             'is_active'  => $this->request->getPost('is_active') ? 1 : 0,
         ]);
 
-        return redirect()->to('/admin/tambahan')->with('success', 'Item tambahan berhasil ditambahkan.');
+        return redirect()->to('/admin/tambahan')->with('success', 'Add-on item added successfully.');
     }
 
     public function update(int $id)
     {
         $item = $this->model->find($id);
         if (! $item) {
-            return redirect()->to('/admin/tambahan')->with('error', 'Item tidak ditemukan.');
+            return redirect()->to('/admin/tambahan')->with('error', 'Item not found.');
         }
 
         $rules = [
@@ -72,16 +72,16 @@ class Tambahan extends BaseController
             'is_active'  => $this->request->getPost('is_active') ? 1 : 0,
         ]);
 
-        return redirect()->to('/admin/tambahan')->with('success', 'Item tambahan berhasil diperbarui.');
+        return redirect()->to('/admin/tambahan')->with('success', 'Add-on item updated successfully.');
     }
 
     public function delete(int $id)
     {
         if (! $this->model->find($id)) {
-            return redirect()->to('/admin/tambahan')->with('error', 'Item tidak ditemukan.');
+            return redirect()->to('/admin/tambahan')->with('error', 'Item not found.');
         }
 
         $this->model->delete($id);
-        return redirect()->to('/admin/tambahan')->with('success', 'Item tambahan berhasil dihapus.');
+        return redirect()->to('/admin/tambahan')->with('success', 'Add-on item deleted successfully.');
     }
 }

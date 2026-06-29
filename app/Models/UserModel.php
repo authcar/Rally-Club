@@ -19,7 +19,7 @@ class UserModel extends Model
     ];
 
     protected $validationMessages = [
-        'email' => ['is_unique' => 'Email sudah terdaftar, gunakan email lain.'],
+        'email' => ['is_unique' => 'This email is already registered, please use a different one.'],
     ];
 
     public function findByEmail(string $email): ?array

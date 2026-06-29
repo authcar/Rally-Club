@@ -17,9 +17,9 @@
 <div class="auth-wrap">
   <div class="auth-card">
     <div class="auth-header">
-      <div style="font-size:2rem;margin-bottom:.5rem;">🎾</div>
-      <h2>Buat Akun</h2>
-      <p>Bergabung dan mulai pesan lapangan</p>
+      <div style="font-size:2rem;margin-bottom:.5rem;"><i class="bi bi-trophy-fill" style="color:var(--yellow-d);"></i></div>
+      <h2>Create Account</h2>
+      <p>Join Rally Club and start booking courts</p>
     </div>
     <div class="auth-body">
 
@@ -34,30 +34,30 @@
       <form action="<?= base_url() ?>register" method="post">
         <?= csrf_field() ?>
         <div class="mb-3">
-          <label class="form-label-cs">Nama Lengkap</label>
-          <input type="text" name="nama" class="form-control form-control-cs" value="<?= old('nama') ?>" placeholder="Nama Anda" required/>
+          <label class="form-label-cs">Full Name</label>
+          <input type="text" name="nama" class="form-control form-control-cs" value="<?= old('nama') ?>" placeholder="Your name" required/>
         </div>
         <div class="mb-3">
           <label class="form-label-cs">Email</label>
-          <input type="email" name="email" class="form-control form-control-cs" value="<?= old('email') ?>" placeholder="nama@email.com" required/>
+          <input type="email" name="email" class="form-control form-control-cs" value="<?= old('email') ?>" placeholder="your@email.com" required/>
         </div>
         <div class="mb-3">
-          <label class="form-label-cs">No. Telepon</label>
+          <label class="form-label-cs">Phone Number</label>
           <input type="text" name="no_telp" class="form-control form-control-cs" value="<?= old('no_telp') ?>" placeholder="08xx-xxxx-xxxx"/>
         </div>
         <div class="mb-3">
           <label class="form-label-cs">Password</label>
-          <input type="password" name="password" class="form-control form-control-cs" placeholder="Minimal 6 karakter" required/>
+          <input type="password" name="password" class="form-control form-control-cs" placeholder="At least 6 characters" required/>
         </div>
         <div class="mb-4">
-          <label class="form-label-cs">Konfirmasi Password</label>
-          <input type="password" name="konfirmasi_password" class="form-control form-control-cs" placeholder="Ulangi password" required/>
+          <label class="form-label-cs">Confirm Password</label>
+          <input type="password" name="konfirmasi_password" class="form-control form-control-cs" placeholder="Repeat password" required/>
         </div>
-        <button type="submit" class="btn btn-cs-primary w-100" style="border-radius:25px;padding:.65rem;">Buat Akun</button>
+        <button type="submit" class="btn btn-cs-primary w-100" style="border-radius:25px;padding:.65rem;">Create Account</button>
       </form>
 
       <div class="text-center mt-3">
-        <p style="font-size:.88rem;color:var(--muted);">Sudah punya akun? <a href="<?= base_url() ?>login" style="color:var(--tosca-dk);font-weight:700;">Login di sini</a></p>
+        <p style="font-size:.88rem;color:var(--muted);">Already have an account? <a href="<?= base_url() ?>login" style="color:var(--tosca-dk);font-weight:700;">Sign in here</a></p>
       </div>
     </div>
   </div>

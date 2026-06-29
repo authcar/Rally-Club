@@ -19,8 +19,6 @@ class Courts extends BaseController
         $jenis  = $this->request->getGet('jenis');
         $courts = $this->lapanganModel->getAll($jenis ?: null);
 
-        // Live stats — computed from the full (unfiltered) active list so the
-        // bento tiles stay accurate even when a filter is applied.
         $allCourts = $this->lapanganModel->getAll(null);
         $stats = [
             'total'          => count($allCourts),
@@ -30,7 +28,7 @@ class Courts extends BaseController
         ];
 
         return view('courts/index', [
-            'title'   => 'Pilih Lapangan — CourtServe',
+            'title'   => 'Courts — Rally Club',
             'courts'  => $courts,
             'jenis'   => $jenis,
             'stats'   => $stats,
@@ -41,14 +39,14 @@ class Courts extends BaseController
     {
         $court = $this->lapanganModel->find($id);
         if (! $court) {
-            return redirect()->to('/courts')->with('error', 'Lapangan tidak ditemukan.');
+            return redirect()->to('/courts')->with('error', 'Court not found.');
         }
 
         $tambahan = (new TambahanModel())->getActive();
         $today    = date('Y-m-d');
 
         return view('courts/detail', [
-            'title'    => $court['nama_lapangan'] . ' — CourtServe',
+            'title'    => $court['nama_lapangan'] . ' — Rally Club',
             'court'    => $court,
             'tambahan' => $tambahan,
             'today'    => $today,
@@ -60,21 +58,17 @@ class Courts extends BaseController
     {
         $tanggal = $this->request->getGet('tanggal') ?? date('Y-m-d');
 
-        // Validate date
         if (! preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) {
-            return $this->response->setJSON(['error' => 'Format tanggal salah']);
+            return $this->response->setJSON(['error' => 'Invalid date format']);
         }
 
         $bookedSlots      = $this->lapanganModel->getBookedSlots($id, $tanggal);
         $maintenanceSlots = $this->lapanganModel->getMaintenanceSlots($id);
         $court            = $this->lapanganModel->find($id);
 
-        $booked      = array_column($bookedSlots, 'jam_ke');
-        $maintenance = array_column($maintenanceSlots, 'jam_mulai');
-
         return $this->response->setJSON([
-            'booked'      => $booked,
-            'maintenance' => $maintenance,
+            'booked'      => array_column($bookedSlots, 'jam_ke'),
+            'maintenance' => array_column($maintenanceSlots, 'jam_mulai'),
             'status'      => $court['status'] ?? 'aktif',
         ]);
     }
